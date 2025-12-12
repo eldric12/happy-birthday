@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday! 🎉</title>
+  <link rel="stylesheet" href="happy.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🎉Happy 25th Birthday🎂</h1>
+      
+      <button class="dark-mode-btn" onclick="toggleDarkMode()">🌗</button>
+    </div>
+
+    <p class="subtitle">Ama Gyi Hsu Nway Han</p>
+
+    <!-- Photo Gallery (3 photos) -->
+    <div class="photo-gallery">
+      <div class="photo-card">
+        <img src="latma.JPG" alt="Memory 1" id="photo1">
+      </div>
+      <div class="photo-card">
+        <img src="photo2.jpg" alt="Memory 2" id="photo2">
+      </div>
+      <div class="photo-card">
+        <img src="photo3.jpg" alt="Memory 3" id="photo3">
+      </div>
+    </div>
+
+    <!-- Camera Section -->
+<div class="camera-section">
+      <button onclick="openCamera()">📷 Open Camera</button>
+      <button class="hidden" id="captureButton" onclick="capturePhoto()">📸 Capture Photo</button>
+      
+      <video id="camera" class="video-preview hidden" autoplay></video>
+      <canvas id="snapshot"></canvas>
+      
+      <div id="capturedPhotoDiv" class="captured-photo hidden">
+        <img id="capturedPhoto" src="" alt="Your photo">
+      </div>
+    </div>
+
+    <!-- Celebrate Button -->
+    <button class="celebrate-btn" id="celebrateBtn" onclick="celebrate()" disabled>🎁 Celebrate!</button>
+
+
+    <!-- Birthday Message -->
+    <div id="birthdayMessage" class="message hidden">
+      <div class="message-card">
+        <h2>🎊 Happy Birthday! 🎊</h2>
+        <p>Pyor shwin pr say fake fri layy 🎉</p>
+        <img src="Partyimg.webp" alt="Birthday celebration">
+      </div>
+    </div>
+
+    <!-- Audio -->
+    <audio id="birthdaySong" controls class="hidden">
+      <source src="HappyBirthday.mp3" type="audio/mpeg">
+      Your browser does not support the audio element.
+    </audio>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.4.0/dist/confetti.browser.min.js"></script>
+  <script src="Utilized-1.js"></script>
+</body>
+</html>
