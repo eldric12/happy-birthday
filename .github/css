@@ -1,0 +1,244 @@
+/* Reset */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg1: #ffd6e0;
+  --bg2: #f6d6ff;
+  --accent: #ff6f9a;
+  --accent-2: #ff9ad1;
+  --card-bg: rgba(255,255,255,0.85);
+  --shadow: 0 8px 24px rgba(16,24,40,0.12);
+}
+
+body {
+  font-family: 'Arial', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--bg1), var(--bg2));
+  padding: 32px;
+}
+
+/* Dark mode */
+body.dark-mode {
+  background: linear-gradient(135deg, #0f1724, #071028);
+  color: #e6f0ff;
+}
+body.dark-mode .container { background: rgba(5,10,20,0.6); }
+body.dark-mode button { background-color: #1f2937; color: #e6f0ff; border: 1px solid rgba(255,255,255,0.06); }
+body.dark-mode .subtitle { color: #b8c5d6; }
+
+/* Container */
+.container {
+  max-width: 520px;
+  width: 100%;
+  background: var(--card-bg);
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+h1 { 
+  font-size: 28px; 
+  font-family: cursive;
+  color: #333;
+  text-align: center;
+  flex: 1;
+}
+
+body.dark-mode h1 { color: #e6f0ff; }
+
+.dark-mode-btn {
+  position: relative;
+  right: 0;
+  top: 100;
+}
+
+.dark-mode-btn:hover { transform: scale(1.05); }
+
+.subtitle { 
+  margin-bottom: 20px; 
+  color: #5a3b4f; 
+  font-size: 15px;
+  font-family:cursive;
+}
+
+/* Photo Gallery */
+.photo-gallery {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+
+.photo-card {
+  width: 150px;
+  height: 150px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(255,105,130,0.15);
+  background: linear-gradient(180deg, rgba(255,255,255,0.2), rgba(255,255,255,0.05));
+  border: 4px solid rgba(255,255,255,0.4);
+  transition: transform .2s ease;
+}
+
+.photo-card:hover {
+  transform: scale(1.05);
+}
+
+.photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Camera Section */
+.camera-section {
+  margin: 24px 0;
+}
+
+.video-preview {
+  width: 100%;
+  max-width: 320px;
+  height: 240px;
+  margin: 16px auto;
+  border-radius: 12px;
+  overflow: hidden;
+  object-fit: cover;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+canvas {
+  display: none;
+}
+
+/* Captured Photo Display */
+.captured-photo {
+  margin: 16px auto;
+  max-width: 320px;
+}
+
+.captured-photo img {
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+/* Buttons */
+button {
+  padding: 12px 20px;
+  margin: 6px;
+  border-radius: 10px;
+  border: none;
+  background: var(--accent);
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  box-shadow: 0 6px 16px rgba(255,111,153,0.18);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+
+button:hover { 
+  transform: translateY(-2px); 
+  box-shadow: 0 10px 28px rgba(255,111,153,0.22); 
+}
+
+button:active { transform: translateY(0); }
+
+.celebrate-btn {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  padding: 14px 28px;
+  font-size: 16px;
+  margin-top: 10px;
+}
+
+/* Hidden utility */
+.hidden { display: none !important; }
+
+/* Birthday Message */
+.message {
+  margin-top: 20px;
+  animation: fadeIn .4s ease both;
+}
+
+.message-card {
+  background: rgba(255,255,255,0.95);
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.09);
+}
+
+body.dark-mode .message-card {
+  background: rgba(20,25,35,0.8);
+}
+
+.message-card h2 { 
+  font-size: 22px; 
+  margin-bottom: 10px;
+  color: var(--accent);
+}
+
+.message-card p {
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.message-card img { 
+  width: 100%; 
+  max-width: 280px;
+  border-radius: 10px; 
+  margin-top: 10px;
+}
+
+/* Audio player */
+audio {
+  margin-top: 20px;
+  width: 100%;
+  max-width: 320px;
+}
+
+/* Animations */
+@keyframes fadeIn { 
+  from { opacity: 0; transform: translateY(10px); } 
+  to { opacity: 1; transform: translateY(0); } 
+}
+
+/* Responsive */
+@media (max-width: 580px) {
+  .container { 
+    padding: 20px; 
+  }
+  
+  .photo-card {
+    width: 120px;
+    height: 120px;
+  }
+
+  h1 { font-size: 24px; }
+  
+  .header {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
